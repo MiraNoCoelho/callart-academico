@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>CALL ART · Notificações</title>
+  <script src="../auth.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../navegacao.css">
+</head>
+<body class="has-callart-sidebar page-notifications">
+  <aside class="callart-sidebar" aria-label="Navegação principal">
+    <a class="callart-sidebar__brand" href="../index.html" aria-label="CALL ART — página inicial">
+      <img src="../imagens/logo.png" alt="">
+      <span>CALL <b>ART</b></span>
+    </a>
+    <nav class="callart-sidebar__nav">
+      <a class="callart-sidebar__link" href="../index.html" aria-label="Explorar" title="Explorar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Explorar</span></a>
+      <a class="callart-sidebar__link" href="../mensagens/index.html" aria-label="Mensagens" title="Mensagens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/></svg><span>Mensagens</span></a>
+      <a class="callart-sidebar__link" href="../comissoes/index.html" aria-label="Commissions" title="Commissions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="m7 16 9.5-9.5a2.1 2.1 0 0 1 3 3L10 19l-4 1z"/><path d="m14 8 3 3"/></svg><span>Commissions</span></a>
+      <a class="callart-sidebar__link" href="index.html" aria-label="Notificações" title="Notificações" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Notificações</span></a>
+      <a class="callart-sidebar__link" href="../paginas/perfil/perfil.html" aria-label="Perfil" title="Perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></a>
+    </nav>
+  </aside>
+  <header class="topo">
+    <a class="logo" href="../index.html" aria-label="CALL ART — página inicial">
+      <img src="../imagens/logo.png" alt="Logo CALL ART">
+    </a>
+
+    <input id="pesquisa" type="search" placeholder="Pesquisar"
+           aria-label="Pesquisar notificações">
+  </header>
+
+  <div class="pagina">
+    <main class="centro">
+      <section class="caixa" id="caixa-de-entrada">
+        <header class="apresentacao">
+          <div>
+            <p>Olá, Calouros!</p>
+            <h1>Caixa de entrada</h1>
+            <p>Acompanhe suas atividades</p>
+          </div>
+          <span class="avatar perfil" aria-hidden="true">C</span>
+        </header>
+
+        <div class="atividade-topo">
+          <h2>Atividade</h2>
+          <button type="button" class="limpar" id="limparAtividades" hidden>Limpar atividade</button>
+        </div>
+        <p class="periodo">Últimos 7 dias</p>
+
+        <ul id="notificacoes" aria-live="polite"></ul>
+        <p id="vazio" role="status" hidden>Você ainda não tem atividades. Curta, comente ou siga artistas para acompanhar as novidades por aqui.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <nav class="menu" aria-label="Menu principal">
+    <a href="../index.html" aria-label="Explorar" title="Explorar">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="6.8" cy="6.8" r="4.3"/>
+        <path d="m10 10 3.5 3.5"/>
+      </svg>
+    </a>
+
+    <a href="../mensagens/index.html" aria-label="Mensagens" title="Mensagens">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 4a4.6 4.6 0 0 0-4.1 6.6L3 13l2.5-.7A4.6 4.6 0 1 0 8 4Z"/>
+      </svg>
+    </a>
+
+    <a href="../comissoes/index.html" aria-label="Commissions" title="Commissions">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 14h10"/><path d="m5 11 6.5-6.5a1.5 1.5 0 0 1 2 2L7 13l-3 1z"/><path d="m9.5 5.5 2 2"/>
+      </svg>
+    </a>
+
+    <a class="destaque" href="index.html#caixa-de-entrada" aria-label="Caixa de entrada, com notificações"
+       title="Caixa de entrada" aria-current="page">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 2.5c-2 0-3.6 1.6-3.6 3.6v2.1c0 1.4-.6 2.3-1.4 3.3h10c-.8-1-1.4-1.9-1.4-3.3V6.1c0-2-1.6-3.6-3.6-3.6Z"/>
+        <path d="M6.5 13a1.6 1.6 0 0 0 3 0"/>
+      </svg>
+      <span class="ponto-vermelho" aria-hidden="true"></span>
+    </a>
+
+    <a href="../paginas/perfil/perfil.html" aria-label="Perfil" title="Perfil">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="5" r="2"/>
+        <path d="M3.5 13v-.5a4.5 4.5 0 0 1 9 0v.5"/>
+      </svg>
+    </a>
+  </nav>
+
+  <script src="../callart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

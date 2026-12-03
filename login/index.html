@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#004b73">
+  <meta name="description" content="Entre ou crie sua conta no CALL ART.">
+  <title>Entrar · CALL ART</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../auth.js"></script>
+  <script src="../callart.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="mural" aria-hidden="true">
+    <div class="quadros">
+      <img src="img/galeria-01.jpg" alt=""><img src="img/galeria-02.jpg" alt=""><img src="img/galeria-03.jpg" alt=""><img src="img/galeria-04.jpg" alt=""><img src="img/galeria-05.jpg" alt="">
+      <img src="img/galeria-06.jpg" alt=""><img src="img/galeria-02.jpg" alt=""><img src="img/galeria-04.jpg" alt=""><img src="img/galeria-01.jpg" alt=""><img src="img/galeria-03.jpg" alt="">
+      <img src="img/galeria-05.jpg" alt=""><img src="img/galeria-03.jpg" alt=""><img src="img/galeria-06.jpg" alt=""><img src="img/galeria-02.jpg" alt=""><img src="img/galeria-04.jpg" alt="">
+      <img src="img/galeria-01.jpg" alt=""><img src="img/galeria-04.jpg" alt=""><img src="img/galeria-05.jpg" alt=""><img src="img/galeria-06.jpg" alt=""><img src="img/galeria-02.jpg" alt="">
+    </div>
+  </div>
+
+  <a class="marca" href="index.html" aria-label="CALL ART">
+    <img src="../imagens/logo.png" alt="">
+  </a>
+
+  <main class="tela-login">
+    <section class="cartao-login" aria-label="Acesso ao CALL ART">
+      <div id="viewEntrar">
+        <header class="introducao">
+          <h1>EM BUSCA DE ARTE?</h1>
+          <p>Acesse nossa plataforma e tenha<br class="quebra-desktop"> acesso a toda nossa galeria!</p>
+        </header>
+        <div class="tracos" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <form id="formEntrar" class="formulario" novalidate>
+          <label class="sr-only" for="identificador">Email ou usuário</label>
+          <input id="identificador" name="identificador" type="text" autocomplete="username" maxlength="254" placeholder="Email" required>
+          <label class="sr-only" for="senhaEntrar">Senha</label>
+          <div class="campo-senha">
+            <input id="senhaEntrar" name="senha" type="password" autocomplete="current-password" maxlength="128" placeholder="Senha" required>
+            <button type="button" class="ver-senha" data-mostrar-senha="senhaEntrar" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="risco-olho" d="m4 4 16 16"/></svg>
+            </button>
+          </div>
+          <button type="button" class="esqueceu" id="esqueceuSenha">Esqueceu a senha?</button>
+          <p class="erro" id="erroEntrar" role="alert" hidden></p>
+          <button class="botao-entrar" type="submit">Confirmar</button>
+        </form>
+
+        <div class="separador" aria-hidden="true"><span></span><b>ou</b><span></span></div>
+        <div class="alternativas" aria-label="Outras formas de acesso">
+          <button class="botao-alternativo" type="button" data-provedor="Google">
+            <span class="icone-provedor google" aria-hidden="true">G</span>Continuar com Google
+          </button>
+          <button class="botao-alternativo" type="button" data-provedor="Apple">
+            <svg class="icone-apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.8c0-2 1.6-3 1.7-3.1a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.3.7-2.9.7s-1.5-.7-2.5-.7a3.9 3.9 0 0 0-3.3 2c-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2s1.3-.6 2.5-.6 1.5.6 2.5.6 1.7-1 2.3-2a9 9 0 0 0 1-2.1 3.4 3.4 0 0 1-1.8-3.2ZM14.5 6.8a3.6 3.6 0 0 0 .8-2.6 3.7 3.7 0 0 0-2.4 1.2 3.4 3.4 0 0 0-.8 2.5 3.1 3.1 0 0 0 2.4-1.1Z"/></svg>
+            Continuar com Apple
+          </button>
+          <button class="botao-alternativo" id="continuarConvidado" type="button">
+            <svg class="icone-convidado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg>
+            Continuar sem login
+          </button>
+        </div>
+        <p class="status-acesso" id="statusAcesso" role="status" aria-live="polite" hidden></p>
+        <p class="troca-formulario">Ainda não tem uma conta? <button type="button" data-abrir-cadastro>Cadastre-se.</button></p>
+      </div>
+
+      <div id="viewCadastro" hidden>
+        <header class="introducao introducao-cadastro">
+          <h1>FAÇA PARTE DA CALL ART</h1>
+          <p>Crie sua conta para compartilhar suas ideias.</p>
+        </header>
+        <form id="formCadastro" class="formulario formulario-cadastro" novalidate>
+          <label for="nomeCadastro">Nome</label>
+          <input id="nomeCadastro" name="nome" type="text" autocomplete="name" minlength="2" maxlength="60" placeholder="Seu nome" required>
+          <label for="usuarioCadastro">Nome de usuário</label>
+          <input id="usuarioCadastro" name="usuario" type="text" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9._]+" placeholder="ex.: artista.azul" required>
+          <label for="emailCadastro">Email</label>
+          <input id="emailCadastro" name="email" type="email" autocomplete="email" maxlength="254" placeholder="voce@email.com" required>
+          <label for="senhaCadastro">Senha <span class="ajuda">mínimo de 8 caracteres</span></label>
+          <div class="campo-senha">
+            <input id="senhaCadastro" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Crie uma senha" required>
+            <button type="button" class="ver-senha" data-mostrar-senha="senhaCadastro" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="risco-olho" d="m4 4 16 16"/></svg>
+            </button>
+          </div>
+          <label for="confirmarSenha">Confirme sua senha</label>
+          <div class="campo-senha">
+            <input id="confirmarSenha" name="confirmar" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Digite novamente" required>
+            <button type="button" class="ver-senha" data-mostrar-senha="confirmarSenha" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="risco-olho" d="m4 4 16 16"/></svg>
+            </button>
+          </div>
+          <p class="erro" id="erroCadastro" role="alert" hidden></p>
+          <button class="botao-entrar" type="submit">Criar conta</button>
+        </form>
+        <p class="troca-formulario">Já tem uma conta? <button type="button" data-abrir-entrar>Entrar.</button></p>
+      </div>
+    </section>
+    <p class="aviso-local">Protótipo local · contas salvas neste navegador</p>
+  </main>
+</body>
+</html>

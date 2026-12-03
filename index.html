@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <script src="auth.js"></script>
+  <title>CALL ART · Descobrir arte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="páginas/página_inicial/style.css">
+  <link rel="stylesheet" href="navegacao.css">
+</head>
+<body class="has-callart-sidebar page-home">
+  <aside class="callart-sidebar" aria-label="Navegação principal">
+    <a class="callart-sidebar__brand" href="index.html" aria-label="CALL ART — página inicial">
+      <img src="imagens/logo.png" alt="">
+      <span>CALL <b>ART</b></span>
+    </a>
+    <nav class="callart-sidebar__nav">
+      <a class="callart-sidebar__link" href="index.html" aria-label="Explorar" title="Explorar" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Explorar</span></a>
+      <a class="callart-sidebar__link" href="mensagens/index.html" aria-label="Mensagens" title="Mensagens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/></svg><span>Mensagens</span></a>
+      <a class="callart-sidebar__link" href="comissoes/index.html" aria-label="Commissions" title="Commissions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="m7 16 9.5-9.5a2.1 2.1 0 0 1 3 3L10 19l-4 1z"/><path d="m14 8 3 3"/></svg><span>Commissions</span></a>
+      <a class="callart-sidebar__link" href="caixa-de-entrada/index.html" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Notificações</span></a>
+      <a class="callart-sidebar__link" href="paginas/perfil/perfil.html" aria-label="Perfil" title="Perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></a>
+    </nav>
+  </aside>
+  <header class="topo">
+    <a class="logo" href="index.html" aria-label="CALL ART — página inicial">
+      <img src="imagens/logo.png" alt="Logo do site">
+    </a>
+    <form class="busca" role="search" id="formBusca">
+      <input type="search" id="campoBusca" placeholder="Pesquisar" aria-label="Pesquisar obras e artistas" autocomplete="off">
+      <button type="submit" aria-label="Pesquisar">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
+    </form>
+    <button class="criar-publicacao" id="abrirCriador" type="button" aria-label="Criar publicação" title="Criar publicação">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <a class="avatar" href="paginas/perfil/perfil.html" aria-label="Seu perfil"></a>
+  </header>
+  <main>
+    <nav class="filtros" id="filtrosArtistas" aria-label="Filtrar obras por artista">
+      <button class="filtro ativo" type="button" data-artista="todos" aria-pressed="true">Para você</button>
+    </nav>
+    <section class="grade" id="grade" aria-label="Obras em destaque"></section>
+    <h2 class="titulo-secao">Dos seus artistas favoritos.</h2>
+    <section class="carrossel" id="carrossel" aria-label="Artistas favoritos" tabindex="0"></section>
+  </main>
+  <nav class="nav" aria-label="Navegação principal">
+    <a class="nav-btn ativo" href="index.html" aria-label="Explorar" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    </a>
+    <a class="nav-btn" href="mensagens/index.html" aria-label="Mensagens">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>
+    </a>
+    <a class="nav-btn" href="comissoes/index.html" aria-label="Commissions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="m7 16 9.5-9.5a2.1 2.1 0 0 1 3 3L10 19l-4 1z"/><path d="m14 8 3 3"/></svg>
+    </a>
+    <a class="nav-btn" href="caixa-de-entrada/index.html" aria-label="Notificações">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="ponto" aria-hidden="true"></span>
+    </a>
+    <a class="nav-btn" href="paginas/perfil/perfil.html" aria-label="Perfil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    </a>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="visualizador" id="visualizador">
+    <button class="fechar" id="fechar" aria-label="Fechar">&times;</button>
+    <div class="visualizador-img" id="visualizadorImg"></div>
+    <div class="visualizador-info">
+      <div class="visualizador-autor">
+        <span class="autor-avatar" id="autorAvatar" aria-hidden="true">CA</span>
+        <div><strong id="visualizadorArtista"></strong><small>CALL ART</small></div>
+        <button class="seguir" id="seguir" type="button" aria-pressed="false">Seguir</button>
+      </div>
+      <div class="visualizador-texto">
+        <strong id="visualizadorTitulo"></strong>
+        <span id="visualizadorDescricao">Uma obra compartilhada com a comunidade CALL ART.</span>
+      </div>
+      <div class="visualizador-comentarios" id="visualizadorComentarios" aria-live="polite"></div>
+      <div class="visualizador-interacoes">
+        <button class="curtir" id="curtir" type="button" aria-pressed="false" aria-label="Curtir publicação">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+          <span>Curtir</span>
+          <small id="contagemCurtidas"></small>
+        </button>
+        <a class="solicitar-comissao" id="solicitarComissao" href="comissoes/index.html">Solicitar commission</a>
+      </div>
+      <form class="comentario-form" id="formComentario">
+        <input id="campoComentario" type="text" maxlength="240" placeholder="Adicione um comentário..." aria-label="Adicione um comentário" autocomplete="off">
+        <button type="submit">Publicar</button>
+      </form>
+    </div>
+  </dialog>
+  <dialog class="criador" id="criador">
+    <form id="formPublicacao">
+      <header class="criador-topo">
+        <h2>Criar publicação</h2>
+        <button class="fechar-criador" id="fecharCriador" type="button" aria-label="Fechar">&times;</button>
+      </header>
+      <label>Título da obra<input id="tituloPublicacao" name="titulo" maxlength="90" required></label>
+      <label>Descrição<textarea id="descricaoPublicacao" name="descricao" rows="3" maxlength="500" placeholder="Conte um pouco sobre sua obra"></textarea></label>
+      <label>Imagem do dispositivo<input id="arquivoPublicacao" name="arquivo" type="file" accept="image/*"></label>
+      <label>ou link da imagem<input id="urlPublicacao" name="url" type="url" placeholder="https://..."></label>
+      <p class="ajuda-criador">Escolha uma imagem do dispositivo ou informe um link.</p>
+      <p class="erro-criador" id="erroPublicacao" role="alert" hidden></p>
+      <button class="publicar" type="submit">Publicar</button>
+    </form>
+  </dialog>
+  <script src="callart.js"></script>
+  <script src="páginas/página_inicial/script.js"></script>
+</body>
+</html>

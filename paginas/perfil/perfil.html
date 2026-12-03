@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CALL ART · Perfil</title>
+  <meta name="description" content="Perfil do artista na CALL ART: galeria, favoritos, avaliações e edição de dados." />
+  <meta name="theme-color" content="#004b73" />
+  <script src="../../auth.js"></script>
+  <script src="../../callart.js"></script>
+
+  <!-- Fontes (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- =====================================================================
+     0. ÍCONES (SVG sprite)
+     Use em qualquer lugar com: <svg class="ico"><use href="#i-nome"/></svg>
+     ===================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-config" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-compartilhar" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-imagem" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-olho-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/></symbol>
+    <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-seta-dir" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-seta-esq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-seta-baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-seta-cima" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+    <symbol id="i-salvar" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+    <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-mensagem" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-carteira" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+    <symbol id="i-sair" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-verificado" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-grade" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M2.5 9.5a9.5 6 0 0 1 19 0v1.2a1.3 1.3 0 0 1-1.3 1.3h-2.9a1.3 1.3 0 0 1-1.3-1.3V9.4a10 10 0 0 0-8 0v1.3A1.3 1.3 0 0 1 6.7 12H3.8a1.3 1.3 0 0 1-1.3-1.3Z"/><path d="M8 11.5 5.5 20h13L16 11.5"/><circle cx="12" cy="15.5" r="2"/></symbol>
+  </defs>
+</svg>
+
+<!-- Barra de progresso de rolagem (topo da tela) -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ===================================================================
+       1. MENU LATERAL (aparece só no desktop)
+       =================================================================== -->
+  <aside class="sidebar" aria-label="Menu principal">
+    <a href="../../index.html" class="logo" aria-label="CALL ART — página inicial">
+      <span class="logo__icon"><img src="../../imagens/logo.png" alt="" /></span>
+      <span class="logo__text">CALL <b>ART</b></span>
+    </a>
+
+    <nav class="side-nav">
+      <a href="../../index.html" class="side-nav__item" aria-label="Explorar" title="Explorar"><svg class="ico"><use href="#i-buscar"/></svg>Explorar</a>
+      <a href="../../mensagens/index.html" class="side-nav__item" aria-label="Mensagens" title="Mensagens"><svg class="ico"><use href="#i-mensagem"/></svg>Mensagens</a>
+      <a href="../../comissoes/index.html" class="side-nav__item" aria-label="Commissions" title="Commissions"><svg class="ico"><use href="#i-lapis"/></svg>Commissions</a>
+      <a href="../../caixa-de-entrada/index.html" class="side-nav__item" aria-label="Notificações" title="Notificações"><svg class="ico"><use href="#i-sino"/></svg>Notificações</a>
+      <a href="#perfil" class="side-nav__item is-active" aria-label="Perfil" title="Perfil" aria-current="page"><svg class="ico"><use href="#i-usuario"/></svg>Perfil</a>
+    </nav>
+
+    <div class="side-cta">
+      <p class="side-cta__title">Tem uma arte nova?</p>
+      <p class="side-cta__text">Publique e mostre para seus seguidores.</p>
+      <a class="btn btn--light btn--block" href="../../index.html?compor=1" aria-label="Publicar arte" title="Publicar arte"><svg class="ico"><use href="#i-mais"/></svg>Publicar arte</a>
+    </div>
+  </aside>
+
+  <!-- ===================================================================
+       2. CONTEÚDO PRINCIPAL
+       =================================================================== -->
+  <main class="main" id="main">
+
+    <!-- ---------------------------------------------------------------
+         2.1 TELA: PERFIL
+         --------------------------------------------------------------- -->
+    <section class="view is-active" id="view-perfil" data-view="perfil" aria-label="Perfil">
+
+      <!-- Capa -->
+      <header class="cover">
+        <img class="cover__img" data-img="capa" src="img/capa.jpg" alt="Imagem de capa do perfil" />
+        <div class="cover__shade"></div>
+
+        <div class="topbar">
+          <a class="icon-btn icon-btn--glass" href="../../index.html" aria-label="Voltar ao CALL ART"><svg class="ico"><use href="#i-voltar"/></svg></a>
+          <span class="topbar__title">Perfil</span>
+
+          <!-- Menu de configurações (dropdown) -->
+          <div class="dropdown" id="dropdownConfig">
+            <button class="icon-btn icon-btn--glass" data-action="toggle-dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Configurações"><svg class="ico"><use href="#i-config"/></svg></button>
+            <div class="dropdown__menu" role="menu">
+              <button class="dropdown__item" role="menuitem" data-action="ir-editar"><svg class="ico"><use href="#i-lapis"/></svg>Editar perfil</button>
+              <button class="dropdown__item" role="menuitem" data-action="compartilhar"><svg class="ico"><use href="#i-link"/></svg>Copiar link do perfil</button>
+              <button class="dropdown__item" role="menuitem" data-action="ir-editar"><svg class="ico"><use href="#i-config"/></svg>Configurações</button>
+              <hr class="dropdown__sep" />
+              <button class="dropdown__item dropdown__item--danger" role="menuitem" data-auth-logout><svg class="ico"><use href="#i-sair"/></svg>Sair</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Cabeçalho do perfil -->
+      <div class="profile">
+        <div class="avatar-wrap">
+          <button class="avatar" data-sheet="sheet-avatar" aria-label="Opções da foto de perfil">
+            <img data-img="avatar" src="img/avatar.jpg" alt="Foto de perfil" />
+            <span class="avatar__initials" data-bind="iniciais"></span>
+          </button>
+          <span class="avatar__status" title="Online"></span>
+        </div>
+
+        <div class="profile__info">
+          <h1 class="profile__name">
+            <span data-bind="nome">Artista CALL ART</span>
+          </h1>
+          <div class="profile__handle">
+            <span data-bind="usuario">@artista-callart</span>
+            <button class="icon-btn icon-btn--sm" data-action="compartilhar" aria-label="Compartilhar perfil"><svg class="ico"><use href="#i-compartilhar"/></svg></button>
+          </div>
+          <p class="profile__bio" data-bind="bio">Apaixonada por arte</p>
+          <p class="profile__role" data-bind="profissao">Digital Freelancer</p>
+        </div>
+
+        <!-- Números (animam ao aparecer na tela) -->
+        <ul class="stats">
+          <li><button class="stat" data-action="ver-artes"><strong data-count="artes">0</strong><span>Artes</span></button></li>
+          <li><button class="stat" data-action="ver-seguidores" data-tipo="seguidores"><strong data-count="seguidores">0</strong><span>Seguidores</span></button></li>
+          <li><button class="stat" data-action="ver-seguidores" data-tipo="seguindo"><strong data-count="seguindo">0</strong><span>Seguindo</span></button></li>
+        </ul>
+
+        <div class="profile__actions">
+          <button class="btn btn--navy" data-action="ir-editar"><svg class="ico"><use href="#i-lapis"/></svg>Editar perfil</button>
+          <button class="btn btn--outline" data-action="compartilhar"><svg class="ico"><use href="#i-compartilhar"/></svg><span class="hide-sm">Compartilhar</span></button>
+        </div>
+      </div>
+
+      <!-- Abas -->
+      <nav class="tabs" role="tablist" aria-label="Conteúdo do perfil">
+        <button class="tab is-active" role="tab" aria-selected="true" data-tab="galeria">Galeria</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="favoritos">Favoritos <span class="tab__badge" data-bind="totalFavoritos">0</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="avaliacoes">Avaliações</button>
+        <span class="tabs__indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="panels">
+        <!-- Aba: Galeria -->
+        <div class="panel is-active" role="tabpanel" data-panel="galeria">
+          <div class="chips" id="chips" aria-label="Filtrar por categoria"></div>
+          <div class="grid" id="gridGaleria"></div>
+          <div class="load-more">
+            <button class="load-more__btn" id="btnCarregarMais" aria-label="Carregar mais artes">
+              <svg class="ico"><use href="#i-seta-baixo"/></svg>
+            </button>
+            <p class="load-more__end" id="fimGaleria" hidden>Você viu todas as artes ✨</p>
+          </div>
+        </div>
+
+        <!-- Aba: Favoritos -->
+        <div class="panel" role="tabpanel" data-panel="favoritos" hidden>
+          <div class="grid" id="gridFavoritos"></div>
+          <div class="empty" id="favoritosVazio">
+            <span class="empty__icon"><svg class="ico"><use href="#i-coracao"/></svg></span>
+            <p class="empty__title">Nenhum favorito ainda</p>
+            <p class="empty__text">Toque no coração de uma arte para guardá-la aqui.</p>
+          </div>
+        </div>
+
+        <!-- Aba: Avaliações -->
+        <div class="panel" role="tabpanel" data-panel="avaliacoes" hidden>
+          <div class="rating-summary" id="resumoAvaliacoes"></div>
+          <ul class="reviews" id="listaAvaliacoes"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         2.2 TELA: EDITAR PERFIL
+         --------------------------------------------------------------- -->
+    <section class="view" id="view-editar" data-view="editar" aria-label="Editar perfil" hidden>
+
+      <header class="cover cover--edit">
+        <img class="cover__img" data-img="capa" src="img/capa.jpg" alt="Imagem de capa do perfil" />
+        <div class="cover__shade cover__shade--strong"></div>
+
+        <div class="topbar">
+          <button class="icon-btn icon-btn--glass" data-action="sair-editar" aria-label="Voltar ao perfil"><svg class="ico"><use href="#i-voltar"/></svg></button>
+          <div class="topbar__title topbar__title--stack">
+            <span>Editar perfil</span>
+            <small>Altere seus dados e fotos</small>
+          </div>
+          <span class="topbar__spacer"></span>
+        </div>
+
+        <button class="cover__camera" data-sheet="sheet-capa" aria-label="Alterar capa">
+          <svg class="ico"><use href="#i-camera"/></svg>
+        </button>
+      </header>
+
+      <div class="profile profile--edit">
+        <div class="avatar-wrap">
+          <button class="avatar" data-sheet="sheet-avatar" aria-label="Alterar foto de perfil">
+            <img data-img="avatar" src="img/avatar.jpg" alt="Foto de perfil" />
+            <span class="avatar__initials" data-bind="iniciais"></span>
+          </button>
+          <button class="avatar__camera" data-sheet="sheet-avatar" aria-label="Alterar foto de perfil"><svg class="ico"><use href="#i-camera"/></svg></button>
+        </div>
+        <div class="profile__info">
+          <h1 class="profile__name"><span data-bind="nome">Artista CALL ART</span></h1>
+          <div class="profile__handle"><span data-bind="usuario">@artista-callart</span></div>
+        </div>
+      </div>
+
+      <!-- Formulário -->
+      <form class="form" id="formPerfil" novalidate>
+        <div class="form__grid">
+          <label class="field">
+            <span class="field__icon"><svg class="ico"><use href="#i-usuario"/></svg></span>
+            <span class="field__body">
+              <span class="field__label">Nome completo</span>
+              <input class="field__input" name="nomeCompleto" type="text" autocomplete="name" required minlength="3" placeholder="Seu nome" />
+            </span>
+            <span class="field__error"></span>
+          </label>
+
+          <label class="field">
+            <span class="field__icon"><svg class="ico"><use href="#i-usuario"/></svg></span>
+            <span class="field__body">
+            <span class="field__label">Nome de usuário</span>
+            <input class="field__input" name="usuario" type="text" autocomplete="username" required minlength="3" maxlength="30" placeholder="Seu nome de usuário" />
+            </span>
+            <span class="field__error"></span>
+          </label>
+
+          <label class="field">
+            <span class="field__icon"><svg class="ico"><use href="#i-email"/></svg></span>
+            <span class="field__body">
+              <span class="field__label">E-mail</span>
+              <input class="field__input" name="email" type="email" autocomplete="email" placeholder="voce@email.com" />
+            </span>
+            <span class="field__error"></span>
+          </label>
+
+          <label class="field">
+            <span class="field__icon"><svg class="ico"><use href="#i-lapis"/></svg></span>
+            <span class="field__body">
+              <span class="field__label">Área artística</span>
+              <input class="field__input" name="profissao" type="text" maxlength="60" placeholder="Sua área artística" />
+            </span>
+            <span class="field__error"></span>
+          </label>
+
+          <label class="field">
+            <span class="field__icon"><svg class="ico"><use href="#i-telefone"/></svg></span>
+            <span class="field__body">
+              <span class="field__label">Telefone</span>
+              <input class="field__input" name="telefone" type="tel" inputmode="numeric" autocomplete="tel" data-mask="telefone" placeholder="(00) 00000-0000" />
+            </span>
+            <span class="field__error"></span>
+          </label>
+
+          <label class="field">
+            <span class="field__icon"><svg class="ico"><use href="#i-calendario"/></svg></span>
+            <span class="field__body">
+              <span class="field__label">Data de nascimento</span>
+              <input class="field__input" name="nascimento" type="date" />
+            </span>
+            <span class="field__error"></span>
+          </label>
+
+          <label class="field">
+            <span class="field__icon"><svg class="ico"><use href="#i-local"/></svg></span>
+            <span class="field__body">
+              <span class="field__label">Cidade / Estado</span>
+              <input class="field__input" name="cidade" type="text" placeholder="Cidade/UF" />
+            </span>
+            <span class="field__error"></span>
+          </label>
+
+          <label class="field">
+            <span class="field__icon"><svg class="ico"><use href="#i-documento"/></svg></span>
+            <span class="field__body">
+              <span class="field__label">CPF</span>
+              <input class="field__input" name="cpf" type="text" inputmode="numeric" data-mask="cpf" placeholder="000.000.000-00" />
+            </span>
+            <span class="field__error"></span>
+          </label>
+
+          <label class="field field--area">
+            <span class="field__icon"><svg class="ico"><use href="#i-lapis"/></svg></span>
+            <span class="field__body">
+              <span class="field__label">Bio <em class="field__counter" id="bioCounter">0/80</em></span>
+              <textarea class="field__input" name="bio" rows="2" maxlength="80" placeholder="Conte algo sobre você"></textarea>
+            </span>
+            <span class="field__error"></span>
+          </label>
+        </div>
+
+        <div class="form__actions">
+          <button type="button" class="btn btn--primary btn--block btn--split" data-action="abrir-senha">
+            <span><svg class="ico"><use href="#i-cadeado"/></svg>Alterar senha</span>
+            <svg class="ico"><use href="#i-seta-dir"/></svg>
+          </button>
+          <button type="submit" class="btn btn--navy btn--block" id="btnSalvar">
+            <svg class="ico"><use href="#i-salvar"/></svg><span>Salvar alterações</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       3. COLUNA DIREITA (aparece só em telas grandes)
+       =================================================================== -->
+  <aside class="aside" aria-label="Informações extras">
+    <div class="card">
+      <h2 class="card__title">Sobre</h2>
+      <ul class="about">
+        <li><svg class="ico"><use href="#i-local"/></svg><span data-bind="cidade"></span></li>
+        <li><svg class="ico"><use href="#i-lapis"/></svg><span data-bind="profissao">Ilustração digital</span></li>
+        <li><svg class="ico"><use href="#i-calendario"/></svg><span>Artista na comunidade CALL ART</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Habilidades</h2>
+      <div class="tags" id="tagsHabilidades"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <h2 class="card__title">Sugestões</h2>
+        <button class="link-btn" data-action="ver-seguidores" data-tipo="sugestoes">Ver todas</button>
+      </div>
+      <ul class="people" id="listaSugestoes"></ul>
+    </div>
+  </aside>
+</div>
+
+<!-- =====================================================================
+     4. MENU INFERIOR (aparece só no celular)
+     ===================================================================== -->
+<nav class="bottom-nav" aria-label="Navegação principal">
+  <a class="bottom-nav__item" href="../../index.html" aria-label="Explorar"><svg class="ico"><use href="#i-buscar"/></svg><span>Explorar</span></a>
+  <a class="bottom-nav__item" href="../../mensagens/index.html" aria-label="Mensagens"><svg class="ico"><use href="#i-mensagem"/></svg><span>Mensagens</span></a>
+  <a class="bottom-nav__item" href="../../comissoes/index.html" aria-label="Commissions"><svg class="ico"><use href="#i-lapis"/></svg><span>Commissions</span></a>
+  <a class="bottom-nav__item" href="../../caixa-de-entrada/index.html" aria-label="Notificações"><svg class="ico"><use href="#i-sino"/></svg><span>Notificações</span></a>
+  <a class="bottom-nav__item is-active" href="perfil.html" aria-label="Perfil" aria-current="page"><svg class="ico"><use href="#i-usuario"/></svg><span>Perfil</span></a>
+</nav>
+
+<!-- =====================================================================
+     5. BOTTOM SHEETS (painel azul que sobe de baixo)
+     ===================================================================== -->
+<div class="sheet" id="sheet-avatar" aria-hidden="true">
+  <div class="sheet__backdrop" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Foto de perfil">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <p class="sheet__title">Foto de perfil</p>
+    <button class="sheet__option" data-foto="camera" data-alvo="avatar"><svg class="ico"><use href="#i-camera"/></svg>Câmera</button>
+    <button class="sheet__option" data-foto="galeria" data-alvo="avatar"><svg class="ico"><use href="#i-imagem"/></svg>Galeria</button>
+    <button class="sheet__option" data-foto="ver" data-alvo="avatar"><svg class="ico"><use href="#i-olho"/></svg>Ver foto de perfil</button>
+    <button class="sheet__option sheet__option--danger" data-foto="excluir" data-alvo="avatar"><svg class="ico"><use href="#i-lixeira"/></svg>Excluir foto</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-capa" aria-hidden="true">
+  <div class="sheet__backdrop" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Imagem de capa">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <p class="sheet__title">Imagem de capa</p>
+    <button class="sheet__option" data-foto="camera" data-alvo="capa"><svg class="ico"><use href="#i-camera"/></svg>Câmera</button>
+    <button class="sheet__option" data-foto="galeria" data-alvo="capa"><svg class="ico"><use href="#i-imagem"/></svg>Galeria</button>
+    <button class="sheet__option" data-foto="ver" data-alvo="capa"><svg class="ico"><use href="#i-olho"/></svg>Ver capa</button>
+    <button class="sheet__option sheet__option--danger" data-foto="excluir" data-alvo="capa"><svg class="ico"><use href="#i-lixeira"/></svg>Excluir capa</button>
+  </div>
+</div>
+
+<!-- =====================================================================
+     6. MODAIS
+     ===================================================================== -->
+
+<!-- 6.1 Visualizador de arte (lightbox) -->
+<div class="modal modal--lightbox" id="modal-lightbox" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar arte">
+    <button class="icon-btn icon-btn--glass lightbox__close" data-close aria-label="Fechar"><svg class="ico"><use href="#i-fechar"/></svg></button>
+    <button class="icon-btn icon-btn--glass lightbox__nav lightbox__nav--prev" data-action="lb-anterior" aria-label="Anterior"><svg class="ico"><use href="#i-seta-esq"/></svg></button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption class="lightbox__caption">
+        <div>
+          <p class="lightbox__title" id="lbTitulo"></p>
+          <p class="lightbox__meta" id="lbMeta"></p>
+        </div>
+        <button class="like-btn" id="lbCurtir" data-action="lb-curtir" aria-pressed="false">
+          <svg class="ico"><use href="#i-coracao"/></svg><span id="lbCurtidas">0</span>
+        </button>
+      </figcaption>
+    </figure>
+    <button class="icon-btn icon-btn--glass lightbox__nav lightbox__nav--next" data-action="lb-proxima" aria-label="Próxima"><svg class="ico"><use href="#i-seta-dir"/></svg></button>
+    <p class="lightbox__counter" id="lbContador"></p>
+  </div>
+</div>
+
+<!-- 6.2 Seguidores / Seguindo -->
+<div class="modal" id="modal-pessoas" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="pessoasTitulo">
+    <div class="modal__head">
+      <h2 class="modal__title" id="pessoasTitulo">Seguidores</h2>
+      <button class="icon-btn" data-close aria-label="Fechar"><svg class="ico"><use href="#i-fechar"/></svg></button>
+    </div>
+    <label class="search">
+      <svg class="ico"><use href="#i-buscar"/></svg>
+      <input type="search" id="buscaPessoas" placeholder="Buscar pessoas" />
+    </label>
+    <ul class="people people--scroll" id="listaPessoas"></ul>
+  </div>
+</div>
+
+<!-- 6.3 Alterar senha -->
+<div class="modal" id="modal-senha" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <form class="modal__card" id="formSenha" role="dialog" aria-modal="true" aria-labelledby="senhaTitulo" novalidate>
+    <div class="modal__head">
+      <h2 class="modal__title" id="senhaTitulo">Alterar senha</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar"><svg class="ico"><use href="#i-fechar"/></svg></button>
+    </div>
+
+    <label class="field">
+      <span class="field__icon"><svg class="ico"><use href="#i-cadeado"/></svg></span>
+      <span class="field__body"><span class="field__label">Senha atual</span><input class="field__input" name="atual" type="password" required autocomplete="current-password" /></span>
+      <button type="button" class="icon-btn icon-btn--sm" data-action="ver-senha" aria-label="Mostrar senha"><svg class="ico"><use href="#i-olho"/></svg></button>
+      <span class="field__error"></span>
+    </label>
+
+    <label class="field">
+      <span class="field__icon"><svg class="ico"><use href="#i-cadeado"/></svg></span>
+      <span class="field__body"><span class="field__label">Nova senha</span><input class="field__input" name="nova" type="password" required minlength="8" maxlength="128" autocomplete="new-password" /></span>
+      <button type="button" class="icon-btn icon-btn--sm" data-action="ver-senha" aria-label="Mostrar senha"><svg class="ico"><use href="#i-olho"/></svg></button>
+      <span class="field__error"></span>
+    </label>
+
+    <div class="strength" id="forcaSenha" data-nivel="0">
+      <div class="strength__bars"><i></i><i></i><i></i><i></i></div>
+      <span class="strength__label">Digite uma senha</span>
+    </div>
+
+    <label class="field">
+      <span class="field__icon"><svg class="ico"><use href="#i-cadeado"/></svg></span>
+      <span class="field__body"><span class="field__label">Confirmar nova senha</span><input class="field__input" name="confirmar" type="password" required autocomplete="new-password" /></span>
+      <button type="button" class="icon-btn icon-btn--sm" data-action="ver-senha" aria-label="Mostrar senha"><svg class="ico"><use href="#i-olho"/></svg></button>
+      <span class="field__error"></span>
+    </label>
+
+    <button type="submit" class="btn btn--navy btn--block"><svg class="ico"><use href="#i-check"/></svg>Atualizar senha</button>
+  </form>
+</div>
+
+<!-- 6.4 Confirmação (reutilizável) -->
+<div class="modal" id="modal-confirmar" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__card modal__card--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmarTitulo">
+    <h2 class="modal__title" id="confirmarTitulo">Tem certeza?</h2>
+    <p class="modal__text" id="confirmarTexto"></p>
+    <div class="modal__actions">
+      <button class="btn btn--outline" data-confirm="nao">Cancelar</button>
+      <button class="btn btn--danger" data-confirm="sim" id="confirmarOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Avisos rápidos (toasts) -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Botão voltar ao topo -->
+<button class="to-top" id="btnTopo" aria-label="Voltar ao topo"><svg class="ico"><use href="#i-seta-cima"/></svg></button>
+
+<!-- Campo invisível usado para escolher fotos -->
+<input type="file" id="inputFoto" accept="image/*" hidden />
+
+<script src="../../perfil.js"></script>
+</body>
+</html>

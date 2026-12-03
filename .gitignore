@@ -1,0 +1,12 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.crt
+*.token
+*.secret
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db

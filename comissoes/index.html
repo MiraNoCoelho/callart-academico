@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Encontre artistas e solicite uma commission no CALL ART.">
+  <script src="../auth.js"></script>
+  <title>Commissions · CALL ART</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../navegacao.css">
+</head>
+<body class="has-callart-sidebar page-commissions">
+  <aside class="callart-sidebar" aria-label="Navegação principal">
+    <a class="callart-sidebar__brand" href="../index.html" aria-label="CALL ART — página inicial">
+      <img src="../imagens/logo.png" alt="">
+      <span>CALL <b>ART</b></span>
+    </a>
+    <nav class="callart-sidebar__nav">
+      <a class="callart-sidebar__link" href="../index.html" aria-label="Explorar" title="Explorar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Explorar</span></a>
+      <a class="callart-sidebar__link" href="../mensagens/index.html" aria-label="Mensagens" title="Mensagens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/></svg><span>Mensagens</span></a>
+      <a class="callart-sidebar__link" href="index.html" aria-label="Commissions" title="Commissions" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="m7 16 9.5-9.5a2.1 2.1 0 0 1 3 3L10 19l-4 1z"/><path d="m14 8 3 3"/></svg><span>Commissions</span></a>
+      <a class="callart-sidebar__link" href="../caixa-de-entrada/index.html" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Notificações</span></a>
+      <a class="callart-sidebar__link" href="../paginas/perfil/perfil.html" aria-label="Perfil" title="Perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></a>
+    </nav>
+  </aside>
+  <header class="topo">
+    <a class="marca" href="../index.html" aria-label="CALL ART — início"><img src="../imagens/logo.png" alt="Logo CALL ART"><span>CALL <b>ART</b></span></a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="../index.html">Explorar</a>
+      <a href="../mensagens/index.html">Chats</a>
+      <a class="ativo" href="index.html" aria-current="page">Commissions</a>
+      <a href="../caixa-de-entrada/index.html">Atividade</a>
+      <a href="../paginas/perfil/perfil.html">Perfil</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">ARTE SOB ENCOMENDA</p>
+        <h1>Encontre seu próximo artista.</h1>
+        <p class="subtitulo">Conte sua ideia, combine os detalhes e acompanhe cada etapa da sua commission.</p>
+      </div>
+      <a class="pedidos-atalho" href="#pedidos" id="atalhoPedidos">
+        <span class="icone-comissao" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="m7 16 9.5-9.5a2.1 2.1 0 0 1 3 3L10 19l-4 1z"/><path d="m14 8 3 3"/></svg>
+        </span>
+        <span><strong id="quantidadePedidos">0</strong><small>meus pedidos</small></span>
+      </a>
+    </section>
+
+    <div class="abas" role="tablist" aria-label="Área de commissions">
+      <button class="aba ativo" id="abaArtistas" type="button" role="tab" aria-selected="true" aria-controls="artistas">Encontrar artistas</button>
+      <button class="aba" id="abaPedidos" type="button" role="tab" aria-selected="false" aria-controls="pedidos">Meus pedidos</button>
+    </div>
+
+    <section id="artistas" role="tabpanel" aria-labelledby="abaArtistas">
+      <div class="busca-linha">
+        <label class="busca"><span aria-hidden="true">⌕</span><input id="buscaArtistas" type="search" placeholder="Pesquisar artista ou estilo" aria-label="Pesquisar artistas"></label>
+        <p id="contagemArtistas" class="contagem"></p>
+      </div>
+      <div class="artistas" id="listaArtistas"></div>
+      <p class="vazio" id="semArtistas" hidden>Nenhum artista encontrado. Tente outro nome ou estilo.</p>
+    </section>
+
+    <section id="pedidos" role="tabpanel" aria-labelledby="abaPedidos" hidden>
+      <div class="pedidos-cabecalho">
+        <div><h2>Suas commissions</h2><p>Acompanhe propostas, entregas e próximos passos.</p></div>
+        <button class="botao-secundario" id="voltarArtistas" type="button">Encontrar artista</button>
+      </div>
+      <p class="aviso-demo">Protótipo local: os pedidos ficam salvos neste navegador. Atualize as etapas para demonstrar o andamento; não há envio real a artistas nem pagamentos.</p>
+      <div class="pedidos-lista" id="listaPedidos"></div>
+    </section>
+  </main>
+  <nav class="nav-mobile" aria-label="Navegação principal">
+    <a href="../index.html" aria-label="Explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+    <a href="../mensagens/index.html" aria-label="Chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg></a>
+    <a class="ativo" href="index.html" aria-label="Commissions" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16"/><path d="m7 16 9.5-9.5a2.1 2.1 0 0 1 3 3L10 19l-4 1z"/></svg></a>
+    <a href="../caixa-de-entrada/index.html" aria-label="Atividade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
+    <a href="../paginas/perfil/perfil.html" aria-label="Perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+  </nav>
+  <dialog class="dialogo" id="dialogoPedido" aria-labelledby="tituloDialogo">
+    <form id="formPedido">
+      <header class="dialogo-cabecalho"><div><p class="eyebrow">NOVA SOLICITAÇÃO</p><h2 id="tituloDialogo">Solicitar commission</h2></div><button class="fechar" type="button" id="fecharDialogo" aria-label="Fechar">×</button></header>
+      <p class="artista-selecionado" id="artistaSelecionado"></p>
+      <input type="hidden" name="artistId" id="artistId" required>
+      <label>Tipo de trabalho
+        <select name="tipo" required>
+          <option value="">Selecione</option>
+          <option>Ilustração</option><option>Retrato</option><option>Design de personagem</option><option>Identidade visual</option><option>Outro</option>
+        </select>
+      </label>
+      <label>Descreva sua ideia<textarea name="brief" minlength="15" maxlength="1200" rows="5" placeholder="Conte o que você imagina, estilo, cores e detalhes importantes." required></textarea></label>
+      <div class="campos-duplos">
+        <label>Orçamento (R$)<input name="orcamento" type="number" min="1" max="1000000" step="1" placeholder="Ex.: 250" required></label>
+        <label>Data desejada<input name="prazo" type="date" required></label>
+      </div>
+      <label>Referência ou inspiração <span class="opcional">(opcional)</span><input name="referencia" type="url" maxlength="500" placeholder="https://..."></label>
+      <p class="erro" id="erroPedido" role="alert" hidden></p>
+      <div class="dialogo-acoes"><button type="button" class="botao-secundario" id="cancelarPedido">Cancelar</button><button type="submit" class="botao-primario">Enviar solicitação</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../callart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
