@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Confira e simule o pagamento de uma commission no CALL ART.">
+  <script src="../auth.js"></script>
+  <title>Pagamento · CALL ART</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../navegacao.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="has-callart-sidebar page-payment">
+  <aside class="callart-sidebar" aria-label="Navegação principal">
+    <a class="callart-sidebar__brand" href="../index.html" aria-label="CALL ART — página inicial">
+      <img src="../imagens/logo.png" alt="">
+      <span>CALL <b>ART</b></span>
+    </a>
+    <nav class="callart-sidebar__nav">
+      <a class="callart-sidebar__link" href="../index.html" aria-label="Explorar" title="Explorar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Explorar</span>
+      </a>
+      <a class="callart-sidebar__link" href="../mensagens/index.html" aria-label="Mensagens" title="Mensagens">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/></svg><span>Mensagens</span>
+      </a>
+      <a class="callart-sidebar__link" href="../comissoes/index.html" aria-label="Commissions" title="Commissions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="m7 16 9.5-9.5a2.1 2.1 0 0 1 3 3L10 19l-4 1z"/><path d="m14 8 3 3"/></svg><span>Commissions</span>
+      </a>
+      <a class="callart-sidebar__link" href="index.html" aria-label="Pagamentos" title="Pagamentos" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Pagamentos</span>
+      </a>
+      <a class="callart-sidebar__link" href="../caixa-de-entrada/index.html" aria-label="Notificações" title="Notificações">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Notificações</span>
+      </a>
+      <a class="callart-sidebar__link" href="../paginas/perfil/perfil.html" aria-label="Perfil" title="Perfil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span>
+      </a>
+    </nav>
+  </aside>
+
+  <header class="payment-topbar">
+    <a class="payment-brand" href="../index.html" aria-label="CALL ART — página inicial">
+      <img src="../imagens/logo.png" alt="">
+      <span>CALL <b>ART</b></span>
+    </a>
+    <a class="back-link" href="../comissoes/index.html">Voltar para commissions</a>
+  </header>
+
+  <main class="payment-main">
+    <header class="page-heading">
+      <p class="eyebrow">COMMISSION · ETAPA 2 DE 3</p>
+      <h1>Pagamento</h1>
+      <p>Revise o pedido e escolha uma forma de pagamento para a demonstração.</p>
+    </header>
+
+    <ol class="payment-steps" aria-label="Etapas do pedido">
+      <li class="step-done"><span>1</span><span>Pedido</span></li>
+      <li class="step-current" aria-current="step"><span>2</span><span>Pagamento</span></li>
+      <li><span>3</span><span>Conclusão</span></li>
+    </ol>
+
+    <div class="checkout-grid">
+      <section class="payment-panel" aria-labelledby="method-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">FORMA DE PAGAMENTO</p>
+            <h2 id="method-heading">Como deseja pagar?</h2>
+          </div>
+          <span class="secure-mark" aria-label="Demonstração sem cobrança">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+        </div>
+
+        <form id="paymentForm">
+          <fieldset class="method-list">
+            <legend class="visually-hidden">Escolha uma forma de pagamento demonstrativa</legend>
+            <label class="method-option">
+              <input type="radio" name="metodo" value="pix" checked>
+              <span class="method-icon pix-icon" aria-hidden="true">P</span>
+              <span class="method-copy"><strong>Pix</strong><small>Simulação instantânea</small></span>
+              <span class="radio-mark" aria-hidden="true"></span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="metodo" value="cartao">
+              <span class="method-icon card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+              </span>
+              <span class="method-copy"><strong>Cartão</strong><small>Somente demonstração; não informe dados reais</small></span>
+              <span class="radio-mark" aria-hidden="true"></span>
+            </label>
+          </fieldset>
+
+          <p class="demo-notice">
+            Esta é uma tela acadêmica. Nenhuma transação é enviada, nenhum cartão é solicitado e nenhum valor será cobrado.
+          </p>
+          <button class="pay-button" type="submit" id="payButton">
+            Simular pagamento
+            <span id="buttonAmount">R$ 0,00</span>
+          </button>
+          <p class="payment-status" id="paymentStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="local-note">
+          O resultado da simulação fica salvo apenas neste navegador; não é compartilhado com outros visitantes.
+        </p>
+      </section>
+
+      <aside class="order-panel" aria-labelledby="order-heading">
+        <div class="order-panel-heading">
+          <div>
+            <p class="eyebrow">RESUMO</p>
+            <h2 id="order-heading">Seu pedido</h2>
+          </div>
+          <span class="order-badge" id="orderBadge">Demonstração</span>
+        </div>
+        <div class="artist-row">
+          <span class="artist-avatar" id="artistAvatar" aria-hidden="true">AP</span>
+          <div>
+            <strong id="artistName">Ateliê Pinguim</strong>
+            <span id="artistHandle">@ateliepinguim</span>
+          </div>
+        </div>
+        <dl class="order-details">
+          <div><dt>Trabalho</dt><dd id="orderType">Ilustração</dd></div>
+          <div><dt>Pedido</dt><dd id="orderDescription">Encomenda demonstrativa para apresentar a etapa de pagamento.</dd></div>
+          <div><dt>Status</dt><dd id="orderStatus">Exemplo</dd></div>
+        </dl>
+        <div class="order-total">
+          <span>Total da simulação</span>
+          <strong id="orderAmount">R$ 180,00</strong>
+        </div>
+        <a class="change-order" href="../comissoes/index.html">Ver minhas commissions</a>
+      </aside>
+    </div>
+  </main>
+
+  <nav class="payment-mobile-nav" aria-label="Navegação principal">
+    <a href="../index.html" aria-label="Explorar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+    <a href="../mensagens/index.html" aria-label="Mensagens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/></svg></a>
+    <a href="../comissoes/index.html" aria-label="Commissions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="m7 16 9.5-9.5a2.1 2.1 0 0 1 3 3L10 19l-4 1z"/></svg></a>
+    <a class="is-current" href="index.html" aria-label="Pagamentos" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></a>
+    <a href="../paginas/perfil/perfil.html" aria-label="Perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+  </nav>
+
+  <script src="../callart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
