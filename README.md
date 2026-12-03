@@ -63,6 +63,8 @@ Também é possível iniciar um servidor simples na raiz do projeto com `py -m h
 
 No repositório, abra **Settings → Pages**, escolha **Deploy from a branch**, selecione `main` e a pasta `/ (root)`, e salve. Após o GitHub concluir a publicação, o endereço segue o formato `https://<usuario>.github.io/<repositorio>/`.
 
+**Site publicado:** <https://miranocoelho.github.io/callart-academico/>
+
 Para apresentar, comece em Explorar, abra uma publicação e demonstre as páginas pelas opções da navegação. O mesmo endereço pode ser aberto em uma janela estreita para mostrar o layout mobile.
 
 ## Acessibilidade e apresentação
